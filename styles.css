@@ -1,0 +1,642 @@
+:root{
+     /* Color de la "capa" de página: un fondo muy tenue (rosa) con transparencia. */
+     --bg-page: rgba(255,209,220,0.5);
+
+     /* Fondo principal del contenido (body). Más opaco que --bg-page; se usa como fondo base de la interfaz donde se lee la mayoría del contenido. */
+     --bg-body: rgba(237, 188, 222, 0.6);
+
+     /* Gradiente principal del sitio. Se usa con `background: var(--main-bg)` en secciones destacadas (ej. <main>), tarjetas o cabeceras. */
+     --main-bg: linear-gradient(120deg, #fb90ef 0%,  #f238a1 100%);
+
+     /* Color sólido para tarjetas y paneles (formularios, cajas). Buena opcióncuando no quieres usar el gradiente para mantener legibilidad. */
+     --card-bg: #ca8fc2;
+
+     /* Color de texto principal (oscuro) que se aplica generalmente al body y a los encabezados/párrafos para asegurar buena legibilidad. */
+     --text-color: #0d0c0c;
+
+     /* Color de texto atenuado para metadatos, subtítulos o elementos secundarios. Evita usarlo para textos largos sobre fondos claros (baja legibilidad). */
+     --muted-text: #060505;
+
+     /* Color de acento (semiprivado) para botones, enlaces destacados y bordes. Al ser RGBA permite superponerlo sin bloquear totalmente el fondo. */
+     --accent: rgba(203, 7, 157, 0.6);
+}
+
+
+
+
+
+
+
+
+
+
+html {
+    font-family: 'Montserrat', Arial, Verdana, Tahoma, sans-serif; /* Pila de fuentes: el navegador usará la primera disponible; afecta medidas relativas como rem */
+    background-color: var(--bg-page); /* Color de fondo aplicado al elemento raíz (html) */
+    font-size: 18px; /* Tamaño base de fuente  */
+}
+
+/* Selector universal: resetea estilos por defecto del navegador */
+* {
+    margin: 0; /* Elimina márgenes por defecto */
+    padding: 0; /* Elimina relleno por defecto */
+    box-sizing: border-box; /* Hace que width/height incluyan padding y border (más sencillo para layout) */
+}
+
+
+section p {
+    text-align: left; /* Alinea el texto a la izquierda */
+}
+
+body {
+    background-color: var(--bg-body); /* Color de fondo del body (capa visual principal) */
+    color: var(--text-color);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+    background-color: rgba(139, 12, 237, 0.6); /* color de respaldo para navegadores que no soporten gradientes */
+    border-radius: 30px; /* redondea esquinas del contenedor principal */
+    background: var(--main-bg); /* gradiente aplicado al fondo del main usando variable */
+    max-width: 900px; /* limita el ancho máximo para mejorar legibilidad en pantallas grandes */
+    margin: 2rem auto; /* centro horizontal (auto) y separación vertical (2rem) */
+    padding: 2rem; /* espacio interior entre borde y contenido */
+}
+
+.Sections a {
+    color: var(--muted-text); /* Color del texto de enlaces dentro de .Sections */
+    text-decoration: none; /* Quita subrayado del enlace */
+    background-color: var(--accent); /* Fondo semitransparente para el enlace */
+    border-radius: 30px;  /* Redondea las esquinas del fondo del enlace */
+    width: 20px; /* Ancho fijo  */
+    height: 30px; /* Altura fija */
+    padding: 10px; /* Espacio interno alrededor del contenido del enlace */
+}
+
+.Sections h2{
+    text-align: center; /* Centra el texto */
+    font-family: Arial; /* Sobrescribe la fuente por defecto sólo para estos h2 */
+    font-size: 18px; /* Tamaño de fuente específico para subtítulos */
+}
+
+.Sections a:hover {
+    background-color:rgb(222, 199, 218); /* Color que se aplica al pasar el cursor */
+    border-radius: 30px; /* Reafirma radio al hacer hover (no cambia la estructura) */
+    transition: background-color 0.3s ease; /* Animación de transición para suavizar el cambio */
+}
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------------MENU---------------------------------------- */
+
+.Menu {
+    background-color: rgb(248, 168, 186, 0.6); /* Fondo semitransparente del contenedor de menú */
+    color: rgb(13, 12, 12); /* Color del texto dentro del menú */
+    width: auto; /* width:auto permite que el elemento ocupe sólo el espacio necesario */
+    height: 50px; /* Altura fija del contenedor de menú */
+    line-height: 39px;  /* Define la altura de línea para alinear verticalmente el contenido */
+    font-size: 17px; /* Tamaño base del texto en el menú */
+    background: linear-gradient(120deg, #fb90ef 0%,  #f238a1 100%); /* Gradiente principal del menú */
+}
+
+.Menu nav ul {
+    display: flex; /* Establece un contexto flexbox para distribuir los elementos li */
+    gap: 2rem ; /* Espacio uniforme entre los elementos flex hijos */
+    list-style-type: none; /* Quita el marcador por defecto de listas */
+    margin: 0; /* Elimina margen para evitar desplazamientos inesperados */
+    padding: 1.5rem, 0; /* Nota: coma en padding es inválida, intento de padding vertical/horizontal (debería ser "1.5rem 0") */
+    justify-content: center; /* Centra los items horizontalmente dentro del ul */
+}
+
+.Menu a {
+    color: rgb(247, 247, 247); /* Color del texto para enlaces del menú */
+    text-decoration: none;  /* Quita subrayado por defecto en enlaces */
+}
+
+.Menu nav li {
+    padding: 3px;  /* Espacio interno dentro de cada elemento de la lista del menú */
+    margin-bottom: 7px; /* Separación externa inferior para cada elemento de lista */
+}
+
+.Menu nav li:hover {  /* Estilo aplicado al pasar el cursor sobre un elemento li */
+    background-color:rgb(189, 49, 161); /* Cambia color de fondo en hover */
+    border-radius: 50px; /* Redondea esquinas durante el hover */
+}
+
+
+
+
+
+
+
+
+/* -------------------------------------INICIO---------------------------------------- */
+
+#Inicio {
+    line-height: 39px; /* Altura de línea para mejorar lectura y alineación vertical */
+    margin-bottom: 2.5rem; /* Espacio inferior entre secciones */
+    text-align: center; /* Centra texto dentro de la sección Inicio */
+    background: #e8bae2; /* Fondo específico de la sección Inicio */
+    padding: 1.5rem; /* Espacio interior del contenedor */
+    border-radius: 1rem; /* Redondeo de esquinas del bloque */
+    box-shadow: 0 2px 8px rgb(13, 12, 12); /* Sombra para dar profundidad */
+    max-width: 750px; /* Limita ancho para legibilidad */
+    margin: 0 auto; /* Reemplaza el margin-bottom anterior; centra horizontalmente */
+    display: block; /* Asegura que el elemento sea bloque */
+}
+
+#Inicio h1{
+    font-size: 30px; /* Tamaño del título principal en la sección Inicio */
+}
+
+#Inicio p{
+    font-size: 15px; /* Tamaño de párrafo específico para Inicio */
+    margin: 10px; /* Margen alrededor del párrafo */
+    font-family: 'Segoe UI'; /* Fuente alternativa aplicada a párrafos en Inicio */
+    text-align: center; /* Alineación centrada para el texto */
+}
+
+#ImagenYo {
+    text-align: center; /* Centra contenido dentro del contenedor de la imagen personal */
+    font-size: 10px; /* Tamaño base pequeño para elementos dentro de este contenedor */
+}
+
+#ImagenYo img{
+    width: 250px; /* Ancho fijo de la imagen */
+    height: 250px; /* Alto fijo de la imagen */
+    object-fit: cover; /* Escala/corta la imagen para cubrir el contenedor sin distorsión */
+    border-radius: 50%; /* Hace la imagen circular si es cuadrada */
+    margin-top: 10px; /* Separación superior entre la imagen y elementos previos */
+}
+
+#ImagenYo div{
+    display: flex; /* Usa flexbox para alinear imagen y texto en el mismo eje */
+    align-items: center; /* Centra verticalmente los hijos del contenedor */
+    justify-content: center; /* Centra horizontalmente los hijos */
+    gap: 2rem; /* Espacio entre elementos hijos dentro del flex container */
+}
+
+
+
+
+
+
+
+
+
+/* -------------------------------------SOBRE MI---------------------------------------- */
+
+
+#Sobre_Mi {
+    line-height: 39px; /* Altura de línea para mejorar legibilidad */
+    margin-bottom: 2.5rem; /* Separación inferior con otras secciones */
+    text-align: center; /* Centra el contenido dentro de la sección */
+    background: #e8bae2; /* Fondo específico para la sección Sobre_Mi */
+    padding: 1.5rem; /* Espacio interior */
+    border-radius: 1rem; /* Bordes redondeados */
+    box-shadow: 0 2px 8px rgb(13, 12, 12); /* Sombra para contraste visual */
+    max-width: 750px; /* Limita el ancho del contenedor */
+    margin: 0 auto; /* Centra el bloque horizontalmente */
+    display: block; /* Se asegura que el elemento sea de tipo bloque */
+}
+
+
+#Sobre_Mi h1{
+    font-size: 30px; /* Tamaño del encabezado principal dentro de Sobre_Mi */
+}
+
+#Sobre_Mi p{
+    font-size: 15px; /* Tamaño de párrafo para contenidos en Sobre_Mi */
+    margin: 10px; /* Margen alrededor del párrafo para separación */
+    font-family: 'Segoe UI'; /* Fuente específica para estos párrafos */
+    text-align: center; /* Alineación centrada */
+}
+
+
+
+
+
+
+
+
+
+/* -------------------------------------PROYECTOS---------------------------------------- */
+
+#Proyectos {
+    line-height: 39px; /* Altura de línea para secciones de proyectos */
+    margin-bottom: 2.5rem; /* Espacio debajo de la sección */
+    text-align: center; /* Centra el texto dentro de la sección */
+    background: #e8bae2; /* Fondo de la sección Proyectos */
+    padding: 1.5rem; /* Espacio interior */
+    border-radius: 1rem; /* Bordes redondeados */
+    box-shadow: 0 2px 8px rgb(13, 12, 12); /* Sombra para destacar el bloque */
+    max-width: 750px; /* Limita ancho para legibilidad */
+    margin: 0 auto; /* Centra horizontalmente */
+    display: block; /* Asegura comportamiento de bloque */
+}
+
+#Proyectos h1{
+    font-size: 30px; /* Tamaño del título de la sección Proyectos */
+    color: rgb(2, 2, 2);
+}
+
+#Proyectos p{
+    font-size: 15px; /* Tamaño del párrafo dentro de Proyectos */
+    margin: 10px; /* Separación alrededor del párrafo */
+    font-family: 'Segoe UI'; /* Fuente aplicada en párrafos de esta sección */
+    text-align: center; /* Centramos el texto */
+}
+
+.Proyecto{
+    /* Contenedor del proyecto: define estructura y separación entre items */
+    border: 1px solid #e8bae2; /* Borde ligero para delimitar el bloque */
+    border-radius: 0.3rem; /* Bordes ligeramente redondeados */
+    margin-bottom: 0.5rem; /* Separación inferior entre proyectos */
+    padding: 0.5rem; /* Espacio interior */
+}
+
+.Proyecto-titulo {
+    width: 100%; /* Ocupa todo el ancho del contenedor padre */
+    background: rgb(226, 90, 180); /* Fondo del botón/título del proyecto */
+    color: rgb(229, 231, 232); /* Color del texto */
+    border: none; /* Remueve borde por defecto de botones */
+    border: 3px solid #951884; /* Borde visible para el título */
+    font-size: 15px; /* Tamaño de fuente */
+    font-weight: 200px; /* Valor inválido: font-weight debería ser número sin 'px' o palabras; actualmente puede ser ignorado por el navegador */
+    padding: 0.6rem 1rem; /* Relleno vertical y horizontal */
+    cursor: pointer; /* Cambia el cursor al pasar por encima (interactivo) */
+    margin-bottom: 0.5rem; /* Espacio debajo del título */
+    transition: background 0.2s; /* Transición de color de fondo al interactuar */
+}
+
+.Proyecto-titulo:hover {
+    background: #887788; /* Cambia el fondo del título cuando el usuario hace hover */
+}
+
+.Proyecto-descripcion {
+    display: none; /* Oculta la descripción por defecto; se muestra al togglear clase 'activo' */
+    padding: 0.8rem; /* Espacio interno dentro de la descripción */
+    border-radius: 0.4rem; /* Bordes redondeados en la caja de descripción */
+    margin-top: 0.5rem; /* Separación superior respecto al título */
+}
+
+.Proyecto.activo .Proyecto-descripcion {
+    display: block; /* Muestra la descripción cuando el contenedor .Proyecto tiene la clase 'activo' */
+}
+
+.imagenAmazon {
+    text-align: center; /* Centra contenido textual dentro del contenedor */
+    font-size: 10px; /* Tamaño base para elementos dentro de este contenedor */
+    display: flex; /* Usa flexbox para posicionar la imagen y su texto */
+    align-items: center; /* Centra verticalmente los hijos del flex */
+    justify-content: center; /* Centra horizontalmente los hijos del flex */
+    gap: 2rem; /* Espacio entre elementos hijos en el flex container */
+}
+
+.imagenAmazon img{
+    width: 250px; /* Ancho fijo para la imagen del proyecto Amazon */
+    height: 250px; /* Alto fijo para la imagen */
+    object-fit: cover; /* Escala la imagen para cubrir el contenedor sin distorsión */
+    border-radius: 50%; /* Hace la imagen circular */
+    margin-top: 10px; /* Separación superior */
+}
+
+.imagenMercadoLibre {
+    text-align: center; /* Centrado de contenido dentro del contenedor */
+    font-size: 10px; /* Tamaño base */
+    display: flex; /* Flexbox para alinear imagen y texto */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    gap: 2rem; /* Espacio entre elementos */
+}
+
+.imagenMercadoLibre img{
+    width: 250px; /* Ancho fijo para imagen MercadoLibre */
+    height: 250px; /* Alto fijo */
+    object-fit: cover; /* Mantiene proporción y recorta si es necesario */
+    border-radius: 50%; /* Imagen circular */
+    margin-top: 10px; /* Margen superior */
+}
+
+.imagenClinica {
+    text-align: center; /* Centrado de contenido */
+    font-size: 10px; /* Tamaño base */
+    display: flex; /* Flex container */
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    gap: 2rem; /* Espacio entre elementos hijos */
+}
+
+.imagenClinica img{
+    width: 250px; /* Ancho fijo para la imagen de la clínica */
+    height: 250px; /* Alto fijo */
+    object-fit: cover; /* Ajuste de imagen para cubrir el área */
+    border-radius: 50%; /* Hace la imagen circular */
+    margin-top: 10px; /* Margen superior */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------CONTACTO---------------------------------------- */
+
+#Contacto {
+    margin-bottom: 2.5rem; /* Espacio inferior para separar la sección Contacto */
+    text-align: center; /* Centra el contenido textual */
+}
+
+#Contacto h1{
+    font-size: 30px; /* Tamaño del encabezado principal en Contacto */
+}
+
+#Contacto h2{
+    font-size: 20px; /* Tamaño del subtítulo dentro de Contacto */
+}
+
+#Contacto p{
+    font-size: 15px; /* Tamaño de párrafo en Contacto */
+    margin: 10px; /* Margen alrededor del párrafo */
+    font-family: 'Segoe UI'; /* Fuente para párrafos en esta sección */
+}
+
+/* -------------------------------------IMAGEN---------------------------------------- */
+
+
+#Imagen {
+    text-align: center; /* Contenedor para iconos de contacto: centra contenido */
+    font-size: 10px; /* Tamaño de texto base en este bloque (si aplica) */
+}
+
+#Imagen img{
+    width: 20%; /* Ancho relativo para iconos/imágenes (20% del contenedor) */
+    object-fit: cover; /* Escala el contenido para cubrir el área sin distorsión */
+    border-radius: 50px; /* Bordes redondeados para los iconos */
+}
+
+#Imagen a {
+    background: none; /* Quita cualquier fondo por defecto en el enlace */
+    background-color: transparent; /* Asegura transparencia del fondo */
+}
+
+
+/* ------------------------------------FORMULARIO----------------------------------------- */
+
+form {
+    background: #e8bae2; /* Fondo del formulario */
+    padding: 1.5rem; /* Espacio interior dentro del formulario */
+    border-radius: 1rem; /* Bordes redondeados */
+    box-shadow: 0 2px 8px rgb(13, 12, 12); /* Sombra para destacar el formulario */
+    max-width: 500px; /* Ancho máximo para controlar tamaño en pantallas grandes */
+    margin: 0 auto; /* Centra horizontalmente */
+    display: block; /* Garantiza comportamiento de bloque */
+}
+
+form button{
+    color: rgb(227, 218, 219); /* Color del texto del botón dentro del formulario */
+    text-decoration: none; /* Quita subrayado (útil si es un enlace transformado) */
+    background-color: rgba(203, 7, 157, 0.6); /* Fondo semitransparente del botón */
+    border-radius: 30px; /* Radio para redondear esquinas del botón */
+    min-width: 120px; /* Ancho mínimo para mantener consistencia visual */
+    height: 40px; /* Altura fija para alinear múltiples botones */
+    padding: 10px 24px; /* Espaciado interno: (vertical horizontal) */
+
+    display: inline-flex; /* Usa inline-flex para que el botón mantenga flujo inline y permita centrar contenido */
+    align-items: center; /* Centra verticalmente el contenido del botón */
+    justify-content: center; /* Centra horizontalmente el contenido del botón */
+    font-size: 16px; /* Tamaño de letra dentro del botón */
+    font-weight: bold; /* Peso tipográfico en negrita */
+    box-shadow: 0 2px 8px rgba(203, 7, 157, 0.08); /* Sombra tenue para dar profundidad */
+    transition: background-color 0.3s, color 0.3s; /* Transiciones suaves para background y color */
+}
+
+form button:hover{
+    background-color:rgb(219, 202, 216); /* Color de fondo al pasar el cursor */
+    border-radius: 30px; /* Mantiene radio en hover */
+    transition: background-color 0.3s ease; /* Transición con easing */
+}
+
+input {
+    font-size: 16px; /* Tamaño de texto en inputs */
+    padding: 10px 10px 10px 5px; /* Padding: top right bottom left */
+    width: 200px; /* Ancho fijo para inputs */
+    border: none; /* Remueve borde por defecto */
+    border-bottom: 1px solid #181618; /* Línea inferior como estilo visual */
+    background: transparent; /* Fondo transparente para integrarse con el formulario */
+}
+
+lebel { /* Nota: selector mal escrito; debería ser 'label'. Mantener si se usa en HTML por error podría no aplicarse. */
+    position: absolute; /* Posiciona el label respecto al primer ancestro posicionado */
+    left: 5px; /* Separación izquierda */
+    top: 10px; /* Separación superior */
+}
+
+input:focus~label { /* Selector de hermano general: cuando input tiene foco, estiliza el label que sigue */
+    top:-20px; /* Eleva el label para efecto flotante */
+    font-size: 14px; /* Reduce el tamaño del label al enfocar */
+}
+
+input:focus{
+    border-width: 2px; /* Aumenta ancho de borde al enfocar */
+    border-bottom-color: #060506d2; /* Cambia color de la línea inferior en foco */
+}
+
+textarea {
+    top:-20px; /* Ajuste visual (puede depender de posicionamiento relativo) */
+    font-size: 16px; /* Tamaño de texto en textarea */
+    color: #121112; /* Color del texto dentro del textarea */
+    padding: 10px 10px 10px 5px; /* Padding interno */
+    width: 200px; /* Ancho fijo para textarea */
+    border: none; /* Quita borde por defecto */
+    border-bottom: 1px solid #060506d2; /* Línea inferior para estilo */
+    background: transparent; /* Fondo transparente */
+}
+
+footer{
+    text-align: center; /* Centra contenido del footer */
+}
+
+/* Tema oscuro: al aplicar la clase 'dark' en <body> sobreescribimos las variables
+   para que toda la UI adopte una paleta coherente, con buen contraste y acentos
+   que armonicen con el diseño original (tonos púrpura/morado más suaves). */
+body.dark{
+    /* Fondo de la "página" (capa más externa) — color muy oscuro para el canvas general */
+    --bg-page: #0b0c0e; /* negro azulado, evita puro #000 para menor contraste agresivo */
+
+    /* Fondo principal del body: ligeramente distinto a --bg-page para generar profundidad */
+    --bg-body: #331a2c; /* tono oscuro ligeramente cálido para lectura cómoda */
+
+    /* Gradiente principal utilizado en elementos destacados (ej. <main>):
+       mantenimiento de una sutil textura entre dos tonos muy oscuros con matiz púrpura */
+    --main-bg: linear-gradient(120deg, #81396f 0%, #442840 100%);
+
+    /* Fondo de tarjetas y paneles: un gris/negro con suficiente separación del body */
+    --card-bg: #151418; /* más claro que el body pero aún oscuro para resaltar contenido */
+
+    /* Color principal del texto en tema oscuro: un blanco cálido (no puro) para reducir fatiga */
+    --text-color: #121012; /* muy claro pero con un matiz suave, legible sobre --card-bg y --bg-body */
+
+    /* Texto atenuado / metadatos: gris claro para subtítulos y elementos secundarios */
+    --muted-text: #bfb6bf; /* contraste medio-alto, útil para estados y ayudas visuales */
+
+    /* Color de acento: púrpura moderado con algo de transparencia para integrarse con fondos oscuros */
+    --accent: rgba(168, 82, 150, 0.62); /* sirve para botones, bordes y micro-interacciones */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------------REFERECNIAS---------------------------------------- */
+
+#Referencias {
+    line-height: 39px;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    background: #e8bae2;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 2px 8px rgb(13, 12, 12);
+    max-width: 750px;
+    margin: 0 auto;
+    display: block;
+}
+
+#Referencias h1{
+    font-size: 30px; /* Tamaño del encabezado en Referencias */
+    padding: 3px;  /* Relleno alrededor del encabezado */
+    margin-bottom: 20px; /* Separación inferior para separar del contenido siguiente */
+}
+
+.Referencia{
+    /* background: #cfa8be; */
+    border: 1px solid #e8bae2;
+    border-radius: 0.3rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+}
+
+.Referencia-titulo {
+    width: 100%; /* Ocupa todo el ancho del contenedor .Referencia */
+    background: rgb(226, 90, 180); /* Fondo para el botón/título de la referencia */
+    color: rgb(229, 231, 232); /* Color del texto */
+    border: none; /* Sin borde por defecto */
+    border: 3px solid #951884; /* Borde visible para el control */
+    font-size: 15px; /* Tamaño de la fuente */
+    font-weight: 200px; /* Valor incorrecto (px) - debería ser 200 sin 'px'; puede ser ignorado por navegadores */
+    padding: 0.6rem 1rem; /* Padding vertical y horizontal */
+    cursor: pointer; /* Indica que el elemento es interactivo */
+    margin-bottom: 0.5rem; /* Separación inferior */
+    transition: background 0.2s; /* Transición para cambios de fondo */
+}
+
+.Referencia-titulo:hover {
+    background: #887788;
+}
+
+.Referencia-descripcion {
+    display: none; /* Oculta las descripciones por defecto */
+    /* padding: 0.8rem; (comentado: posible estilo alternativo) */
+    margin-top: 0.5rem; /* Separación superior para la caja de descripción */
+    font-size: 15px; /* Tamaño del texto dentro de la descripción */
+}
+
+.Referencia.activo .Referencia-descripcion {
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ------------------------------------BOTON---------------------------------------- */
+
+
+button {
+    color: rgb(227, 218, 219); /* Color del texto de todos los botones */
+    text-decoration: none; /* Quita el subrayado si el botón es un enlace estilizado */
+    background-color: rgba(203, 7, 157, 0.6); /* Fondo principal de los botones */
+    border-radius: 30px; /* Radio de bordes para botones */
+    min-width: 120px; /* Ancho mínimo para consistencia entre botones */
+    height: 40px; /* Altura fija */
+    padding: 10px 24px; /* Espacio interno */
+    display: inline-flex; /* Inline-flex permite que el botón fluya en linea y use alineación flex */
+    align-items: center; /* Alineación vertical de contenido */
+    justify-content: center; /* Alineación horizontal */
+    font-size: 16px; /* Tamaño de la fuente dentro del botón */
+    font-weight: bold; /* Peso tipográfico */
+    transition: background-color 0.3s, color 0.3s; /* Transiciones suaves para cambios visuales */
+}
+
+button:hover{
+    background-color:rgb(219, 202, 216);
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.Boton{
+    padding: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Diseño responsivo: reduce paddings y tamaños en pantallas pequeñas */
+
+
+
+/* -------------------------------------DISEÑO RESPONSIVO---------------------------------------- */
+/*Diseño responsivo*/
+@media (max-width:700px){
+    main{
+        padding: 1rem; /* Reduce padding en pantallas pequeñas para aprovechar espacio */
+    }
+
+    nav ul{
+        gap: 1rem; /* Menor separación entre elementos del menú en pantallas pequeñas */
+        font-size: 1rem; /* Ajusta tamaño de texto para legibilidad */
+    }
+
+    section h1{
+        font-size: 1.3rem; /* Reduce el tamaño de los títulos principales */
+    }
+}
+

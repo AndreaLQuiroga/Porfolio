@@ -1,0 +1,198 @@
+<!doctype html> <!-- Declara el tipo de documento -->
+<html lang ="es"> <!-- Atributo lang para accesibilidad y selección de idioma por agentes (p. ej. screen readers) -->
+
+
+    <head> <!-- Cabeza de la pagina -->
+        <meta charset="utf-8"> <!-- Define la codificación de caracteres (UTF-8) para soportar acentos y caracteres especiales -->
+        <meta name = "viewport" content ="width=device-width, initial-scale=1.0"> <!-- Controla el viewport para dispositivos móviles -->
+        <title> Portafolio - Andrea Leonor Quiroga Rosón </title> <!-- Texto que aparece en la pestaña del navegador -->
+        <!-- Enlace a la hoja de estilos principal; href es relativo al archivo HTML -->
+        <link rel="stylesheet" href="styles.css">
+        <!-- Importa el estilo -->
+        <script src="scripts.js"></script>
+    </head> <!-- Fin del encabezado -->
+
+    <body> <!-- Cuerpo del documento: contiene el contenido visible y elementos interactivos -->
+        <header> <!-- Área de encabezado: típicamente contiene navegación y marca -->
+            <div class= "Menu">
+                <nav> <!-- Elemento semántico nav para enlaces de navegación -->
+                    <section id ="Menu">
+                    <ul> <!-- Lista no ordenada que contiene enlaces de navegación internos -->
+                        <li><a href="#Inicio">Inicio</a></li> 
+                        <li><a href="#Sobre_Mi">Sobre mí</a></li> 
+                        <li><a href="#Proyectos">Proyectos</a></li> 
+                        <li><a href="#Contacto">Contacto</a></li> 
+                        <li><a href="#Referencias">Referencia</a></li>
+                    </ul>
+                        <!-- Botón para alternar tema claro/oscuro; tiene id 'theme-toggle' que scripts.js busca al cargar -->
+                        <button id="theme-toggle" aria-label="Alternar tema claro u oscuro">🌗</button>
+                    </section>
+                </nav>
+            </div>
+        </header>
+
+        <br><br>
+
+        <main> <!-- Contenedor principal de contenido de la página -->
+        <div class = "Sections"> 
+            <section id="Inicio"> 
+                <h1>Inicio</h1> 
+
+                <!-- Contenedor que muestra la foto y una breve introducción; id usado en CSS para estilos específicos -->
+                <div id="ImagenYo">
+                    <div>
+                        <img src="Imagen/yo.jpg"  alt="Yo"> <!-- Imagen local; alt proporciona texto alternativo para accesibilidad -->
+                        <p>Bienvenido a mi portafolio. Soy Andrea Leonor Quiroga Rosón. En este sitio encontrarás información sobre mí, mis proyectos y cómo contactarme.</p> <!-- Texto descriptivo visible -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Botón que invoca la función 'boton' definida en scripts.js; realiza scroll hacia arriba -->
+            <div class="Boton">
+                <button onclick='boton()'>Volver al menú</button> <!-- onclick en HTML llama a la función global 'boton' -->
+            </div>
+
+        
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+            <section id = "Sobre_Mi">
+                <h1> Información Personal </h1> 
+                <p>Elegí la carrera de Licenciatura en Sistemas de Información motivada por la influencia y el ejemplo de mi padre y mi madre, quienes estudiaron y se recibieron en la misma especialidad. Desde pequeña, sentí una inclinación natural por las matemáticas, ya que disfruto seguir pasos, estructuras y procesos lógicos para resolver problemas y alcanzar objetivos. Esta pasión por el pensamiento analítico y la organización me llevó a interesarme por el mundo de la tecnología y la informática, donde puedo aplicar mis habilidades en la resolución de desafíos complejos y el desarrollo de soluciones innovadoras. Mi formación y valores familiares me impulsan a superarme constantemente, buscando siempre la excelencia y el aprendizaje continuo en cada proyecto que emprendo.</p>
+            </section>
+
+            <div class="Boton">
+                <button onclick='boton()'>Volver al menú</button> 
+            </div>
+
+        
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            
+        
+            <section id="Proyectos">
+                <h1>Mis Proyectos mas destacados</h1>
+
+                <!-- Proyecto 1: el botón con clase 'Proyecto-titulo' es detectado por scripts.js para añadir el comportamiento toggle -->
+                <div class="Proyecto">
+                    <button class="Proyecto-titulo"> Proyecto 1 - Página web de Amazon </button>
+                    <div class="Proyecto-descripcion"> <!-- Inicialmente oculta por CSS; se muestra al añadir la clase 'activo' al padre -->
+                        <div class="imagenAmazon"> 
+                            <img src="Imagen/logo-amazon.png" alt="Amazon"> 
+                            <p>Como creadora y líder de Amazon, diseñé y desarrollé la plataforma original de comercio electrónico que revolucionó la forma en que las personas compran en línea. Definí la arquitectura del sitio, implementé sistemas de navegación por categorías, búsqueda inteligente de productos y un carrito de compras interactivo con procesamiento seguro de pagos. Integré tecnologías modernas como HTML5, CSS3 y JavaScript ES6+, asegurando una interfaz responsiva, accesible y optimizada para millones de usuarios. Supervisé el desarrollo de módulos de recomendación, gestión de inventario y atención al cliente, aplicando altos estándares de seguridad, rendimiento y escalabilidad. Documenté cada etapa y lideré equipos multidisciplinarios para garantizar la excelencia y la innovación continua en la plataforma.</p>
+                        </div>
+                        <a href="" target="_blank"> Ver Proyecto </a> 
+                    </div>
+                </div>
+
+                <div class="Proyecto">
+                    <button class="Proyecto-titulo"> Proyecto 2 - Base de datos Mercado Libre </button>
+                    <div class="Proyecto-descripcion">
+                        <div class="imagenMercadoLibre"> 
+                            <img src="Imagen/mercadolibre.png" alt="Amazon"> 
+                            <p>Como creadora y arquitecta principal de Mercado Libre, diseñé la base de datos original que soporta la plataforma líder de comercio electrónico en Latinoamérica. Realicé el modelado lógico y físico de todas las entidades, definiendo relaciones complejas y restricciones de integridad referencial para garantizar la seguridad y consistencia de los datos. Implementé procedimientos almacenados, triggers y funciones para automatizar la gestión de usuarios, productos, transacciones y reportes de ventas. Optimicé las consultas SQL para soportar millones de operaciones diarias, desarrollé mecanismos avanzados de control de acceso y auditoría, y establecí sistemas de respaldo y recuperación ante fallos. Documenté exhaustivamente el diseño y la implementación, facilitando la integración con sistemas externos y la evolución constante de la plataforma.</p>
+                        </div>
+                        <a href="" target="_blank"> Ver Proyecto </a>
+                    </div>
+                </div>
+
+                <div class="Proyecto">
+                    <button class="Proyecto-titulo"> Proyecto 3 - Sistema de turnos médicos online </button>
+                    <div class="Proyecto-descripcion">
+                        <div class="imagenClinica"> 
+                            <img src="Imagen/clinica.jpg" alt="Amazon"> 
+                            <p>Como creadora y desarrolladora de la plataforma de turnos médicos online, diseñé el sistema original que permite a pacientes y profesionales de la salud gestionar citas de manera eficiente y segura. Definí la arquitectura funcional y técnica, desarrollé el panel de administración para médicos, la gestión de disponibilidad en tiempo real y la integración de notificaciones automáticas por correo electrónico y SMS. Implementé controles de acceso diferenciados, registro histórico de consultas y protección avanzada de datos personales, cumpliendo con normativas internacionales de privacidad. Utilicé PHP, MySQL y Bootstrap para lograr una solución robusta, escalable y adaptable a distintas especialidades médicas. Documenté el sistema y coordiné pruebas funcionales para asegurar su fiabilidad y evolución continua.</p>
+                        </div>
+                        <a href="" target="_blank"> Ver Proyecto </a>
+                    </div>
+                </div>
+
+                <br><br>
+            </section>
+
+            <div class="Boton">
+                <button onclick='boton()'>Volver al menú</button>
+            </div>
+
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            <!-- required: obliga al usuario a completar ese campo antes de enviar el formulario. -->
+
+            <section id="Contacto">    
+                <form id="Formulario"> <!-- Formulario de contacto -->
+                    <h1>Contacto</h1><br><br>
+                    <h2>Puede dejar su información y lo estare contactando</h2><br>
+                    <!-- Campo nombre (requerido para identificar al remitente) -->
+                    <label for="nombre">Nombre:</label> <br><br>
+                    <input type="text" id="nombre" name="nombre" > <br><br>
+
+                    <!-- Campo email: se recomienda usar type="email" para validación básica en navegadores modernos; actualmente es text -->
+                    <label for="email">Email:</label> <br><br>
+                    <input type="text" id="email" name="email" placeholder="ejemplo@dominio.com" > <br><br>
+
+                    <!-- Mensaje: área libre para escribir la consulta; id 'mensaje' usado por scripts.js -->
+                    <label for="mensaje">Mensaje:</label> <br><br>
+                    <textarea id="mensaje" name="mensaje" ></textarea> <br><br>
+
+                    <!-- El envío se valida con JavaScript; se puede adaptar para enviar a un servidor o servicio externo -->
+                    <button type="submit">Enviar</button> <!-- Botón para enviar el formulario -->   
+                    <br>
+                    <br>
+                    <br>
+                    <div id="Imagen">
+                    <h2>O puedes contactarme directamente </h2><br>
+                    <a href="https://www.instagram.com/_andreaquirogaa/" target="_blank"> <img src="Imagen/instagram.png" alt="Instagram"> </a> <!-- target="_blank" abre el enlace en una nueva pestaña -->
+                    <a href="https://wa.me/2644123384?text=Hola%20quiero%20más%20información" target="_blank"> <img src="Imagen/whatsapp.jpg" alt="whatsapp"> </a>
+                    <br>
+                    <br>
+                </div>
+                </form>
+                <br>
+            </section>
+
+            <div class="Boton">
+                <button onclick='boton()'>Volver al menú</button>
+            </div>
+            
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+            <section id="Referencias"> 
+                <h1>Referencias sobre mi trabajo</h1>    
+
+                <!-- Cada referencia tiene un botón-título que muestra el texto completo al hacer clic -->
+                <div class="Referencia">
+                    <button class="Referencia-titulo">Elon Musk</button>
+                    <div class="Referencia-descripcion">
+                        <p>"Tuve el privilegio de colaborar con Andrea en el desarrollo de sistemas avanzados para la gestión de datos en entornos de alta exigencia tecnológica. Andrea demostró una capacidad sobresaliente para analizar problemas complejos y proponer soluciones eficientes, siempre con una actitud proactiva y colaborativa. Su liderazgo técnico y su habilidad para integrar nuevas tecnologías fueron fundamentales para alcanzar los objetivos del proyecto en tiempo y forma. Recomiendo ampliamente a Andrea para cualquier desafío en el área de informática y desarrollo de software."</p>
+                    </div>
+                </div>
+
+                <div class="Referencia">
+                    <button class="Referencia-titulo">Mark Zuckerberg</button>
+                    <div class="Referencia-descripcion">
+                        <p>"Andrea integró nuestro equipo en el diseño y ejecución de una plataforma de gestión empresarial. Destaco su profesionalismo, su capacidad para trabajar bajo presión y su excelente comunicación con todos los miembros del equipo. Andrea aportó ideas innovadoras que optimizaron los procesos internos y mejoraron la experiencia de usuario final. Su dominio de las herramientas informáticas y su constante búsqueda de la excelencia marcaron una diferencia significativa en el resultado del proyecto. Es una profesional que supera expectativas y motiva a quienes la rodean."</p>
+                    </div>
+                </div>
+
+                <div class="Referencia">
+                    <button class="Referencia-titulo">Steve Jobs</button>
+                    <div class="Referencia-descripcion">
+                        <p>"Tuve la oportunidad de trabajar junto a Andrea en el desarrollo de una plataforma digital orientada a la innovación educativa. Andrea se destacó por su creatividad, su meticulosa atención al detalle y su capacidad para transformar ideas en soluciones funcionales y atractivas. Su compromiso con la calidad y su ética profesional son ejemplares. Además, demostró una gran habilidad para liderar equipos multidisciplinarios y gestionar proyectos complejos con eficiencia y visión estratégica. Recomiendo a Andrea sin reservas para cualquier iniciativa tecnológica de alto nivel."</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="Boton">
+                <button onclick='boton()'>Volver al menú</button>
+            </div>
+
+            <br><br><br><br>
+    </main>
+    
+    
+    <footer> <!-- Pie de página: contiene información de copyright y el span que scripts.js actualiza con fecha -->
+        <p>&copy; 2024 Andrea Leonor Quiroga Rosón. Todos los derechos reservados. <br><br>
+            <span id="fecha-actual"></span> </p>  
+    </footer>
+    <br>
+    <br>
+    
+    
